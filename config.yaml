@@ -1,0 +1,50 @@
+# 小资金测试配置（$200）
+# 复制这个文件为 config.yaml 使用
+
+strategy:
+  # 点差配置（保守，避免成交）
+  spread_offset: 0.04      # 4%点差（更保守）
+  min_spread: 0.03         # 最小3%
+  max_spread: 0.08         # 最大8%
+
+  # 订单规模配置（适合$200资金）
+  order_size_usd: 40       # 每单$40
+  min_order_size: 50       # 最小50股
+  orders_per_side: 1       # 每侧只挂1个订单（降低资金需求）
+
+  # 市场选择（只做2个市场）
+  target_markets: 2        # 只做2个最佳市场
+  min_volume_24h: 5000     # 降低交易量要求
+  market_filter:
+    - active: true
+    - closed: false
+    - end_date_min_hours: 24
+
+  # 库存管理
+  max_inventory_imbalance: 0.4
+  rebalance_threshold: 0.3
+  auto_merge: true
+
+  # 风险控制（更严格）
+  max_position_per_market: 100
+  stop_loss_enabled: false
+  emergency_cancel_spread: 0.015
+
+  # 更新频率
+  order_refresh_interval: 90
+  market_data_update: 10
+  inventory_check_interval: 600
+
+# 市场优先级评分权重
+market_scoring:
+  volume_weight: 0.4
+  liquidity_weight: 0.3
+  spread_weight: 0.3
+
+# 监控与日志
+monitoring:
+  log_trades: true
+  log_inventory: true
+  log_rewards: true
+  daily_report: true
+  alert_on_fill: true

@@ -1,0 +1,104 @@
+==========================================
+Polymarket做市商 - 使用说明
+==========================================
+
+虚拟环境已经创建完成并安装好所有依赖！
+
+==========================================
+如何使用虚拟环境
+==========================================
+
+1. 每次使用前需要激活虚拟环境：
+
+   cd c:\Users\linus\Desktop\poly-maker
+   venv\Scripts\activate
+
+   看到命令提示符前面出现 (venv) 就表示激活成功！
+
+2. 激活后可以运行各种命令：
+
+   # 运行演示
+   python demo.py
+
+   # 检查余额
+   python scripts\check_balance.py
+
+   # 估算资金
+   python scripts\estimate_capital.py
+
+   # 真实运行
+   python main.py
+
+3. 用完后退出虚拟环境：
+
+   deactivate
+
+==========================================
+快速开始
+==========================================
+
+1. 先运行演示看效果（已安装好，直接运行）：
+
+   venv\Scripts\activate
+   python demo.py
+
+2. 准备真实运行的资料（见 REQUIREMENTS.md）：
+   - 钱包私钥
+   - USDC资金（建议$500-1000）
+
+3. 配置环境：
+
+   copy .env.example .env
+   # 然后编辑.env，填入你的私钥
+
+4. 检查配置：
+
+   python scripts\check_balance.py
+
+5. 开始运行：
+
+   python main.py
+
+==========================================
+重要文档
+==========================================
+
+README.md           - 项目总览
+QUICKSTART.md       - 5分钟快速开始
+REQUIREMENTS.md     - 所需信息详细清单
+STRATEGY.md         - 策略深度解析
+INSTALL.md          - 安装详细说明
+CURRENT_STATUS.md   - 当前项目状态
+
+==========================================
+常用命令速查
+==========================================
+
+# 激活虚拟环境
+venv\Scripts\activate
+
+# 运行演示（不需要私钥）
+python demo.py
+
+# 估算资金需求
+python scripts\estimate_capital.py --markets 5 --order-size 50
+
+# 检查钱包余额（需要配置.env）
+python scripts\check_balance.py
+
+# 真实运行（需要配置完成）
+python main.py
+
+# 退出虚拟环境
+deactivate
+
+==========================================
+获取帮助
+==========================================
+
+遇到问题？查看：
+1. INSTALL.md - 安装和配置问题
+2. REQUIREMENTS.md - 所需资料详细说明
+3. CURRENT_STATUS.md - 项目当前状态
+
+==========================================
